@@ -23,6 +23,7 @@ apt_install \
 
 install2.r --error  --skipmissing --deps TRUE --skipinstalled -n "$NCPUS"  \
     xslt \
+    otelsdk\
     rstantools\
     remotes\
     rms\
