@@ -11,7 +11,7 @@ RUN /rocker_scripts/install_R_source.sh
 
 ENV CRAN="https://p3m.dev/cran/__linux__/noble/2026-10-28"
 ENV LANG=en_US.UTF-8
-ENV RENV_CONFIG_REPOS_OVERRIDE = "https://p3m.dev/cran/__linux__/noble/2026-10-28"
+ENV RENV_CONFIG_REPOS_OVERRIDE="https://p3m.dev/cran/__linux__/noble/2026-10-28"
 
 COPY scripts/bin/ /rocker_scripts/bin/
 
@@ -54,10 +54,15 @@ COPY scripts/install_verse.sh /rocker_scripts/install_verse.sh
 COPY scripts/install_texlive_edit.sh /rocker_scripts/install_texlive.sh
 RUN /rocker_scripts/install_verse.sh
 
+COPY scripts/install_jags.sh /rocker_scripts/install_jags.sh
+RUN if dpkg --compare-versions "$R_VERSION" ge "4.6.2"; then \
+        /rocker_scripts/install_jags.sh; \
+    fi
+
 ENV CCTU_VERSION="0.8.15"
 COPY scripts/install_cctu.sh /rocker_scripts/install_cctu.sh
 
 
 RUN /rocker_scripts/install_cctu.sh
 
-COPY scripts /rocker_scripts
+#COPY scripts /rocker_scripts
