@@ -56,7 +56,7 @@ RUN /rocker_scripts/install_verse.sh
 
 COPY scripts/install_jags.sh /rocker_scripts/install_jags.sh
 RUN if dpkg --compare-versions "$R_VERSION" ge "4.6.2"; then \
-        /rocker_scripts/install_jags.sh; \
+      bash  /rocker_scripts/install_jags.sh; \
     fi
 
 ENV CCTU_VERSION="NA"
